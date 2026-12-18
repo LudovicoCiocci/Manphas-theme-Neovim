@@ -12,7 +12,7 @@
 
 vim.cmd("highlight clear")
 if vim.fn.exists("syntax_on") == 1 then
-  vim.cmd("syntax reset")
+	vim.cmd("syntax reset")
 end
 vim.o.termguicolors = true
 vim.o.background = "dark"
@@ -25,54 +25,54 @@ local base = vim.g.manphas_base_bg or "#0f1115"
 -- Palette
 ---------------------------------------------------------------------------
 local c = {
-  fg = "#c8c4b8", -- text
-  red = "#fb4934", -- keywords, tags, errors
-  gold = "#dbbc7f", -- functions, warnings
-  orange = "#e09a62", -- types
-  blush = "#e6a392", -- standard-library / built-in types
-  rose = "#e67e80", -- numbers, booleans, constants
-  pine = "#55ae96", -- strings
-  steel = "#7aa5ae", -- operators
-  leather = "#b3825f", -- properties, attributes
-  punct = "#b0ac9f", -- punctuation
-  comment = "#928374", -- comments
-  dark = "#14110f", -- text on bright fills
+	fg = "#c8c4b8", -- text
+	red = "#fb4934", -- keywords, tags, errors
+	gold = "#dbbc7f", -- functions, warnings
+	orange = "#e09a62", -- types
+	blush = "#e6a392", -- standard-library / built-in types
+	rose = "#e67e80", -- numbers, booleans, constants
+	pine = "#55ae96", -- strings
+	steel = "#7aa5ae", -- operators
+	leather = "#b3825f", -- properties, attributes
+	punct = "#b0ac9f", -- punctuation
+	comment = "#928374", -- comments
+	dark = "#14110f", -- text on bright fills
 }
 
 ---------------------------------------------------------------------------
 -- Helpers
 ---------------------------------------------------------------------------
 local function rgb(hex)
-  hex = hex:gsub("#", "")
-  return tonumber(hex:sub(1, 2), 16), tonumber(hex:sub(3, 4), 16), tonumber(hex:sub(5, 6), 16)
+	hex = hex:gsub("#", "")
+	return tonumber(hex:sub(1, 2), 16), tonumber(hex:sub(3, 4), 16), tonumber(hex:sub(5, 6), 16)
 end
 
 -- Mix `color` over the base background with the given opacity (0..1).
 local function mix(color, alpha)
-  local r1, g1, b1 = rgb(color)
-  local r2, g2, b2 = rgb(base)
-  local function ch(a, b)
-    return math.floor(b + (a - b) * alpha + 0.5)
-  end
-  return string.format("#%02x%02x%02x", ch(r1, r2), ch(g1, g2), ch(b1, b2))
+	local r1, g1, b1 = rgb(color)
+	local r2, g2, b2 = rgb(base)
+	local function ch(a, b)
+		return math.floor(b + (a - b) * alpha + 0.5)
+	end
+	return string.format("#%02x%02x%02x", ch(r1, r2), ch(g1, g2), ch(b1, b2))
 end
 
 local function hl(name, opts)
-  vim.api.nvim_set_hl(0, name, opts)
+	vim.api.nvim_set_hl(0, name, opts)
 end
 
 local bg = transparent and "NONE" or base
 
 local ui = {
-  cursorline = mix(c.leather, 0.12),
-  visual = mix(c.leather, 0.30),
-  match = mix(c.leather, 0.40),
-  search = mix(c.gold, 0.30),
-  border = mix(c.leather, 0.35),
-  indent = mix(c.leather, 0.22),
-  indent_scope = mix(c.leather, 0.45),
-  pum_bg = "#14110f",
-  pum_sel = "#3b2e25",
+	cursorline = mix(c.leather, 0.12),
+	visual = mix(c.leather, 0.30),
+	match = mix(c.leather, 0.40),
+	search = mix(c.gold, 0.30),
+	border = mix(c.leather, 0.35),
+	indent = mix(c.leather, 0.22),
+	indent_scope = mix(c.leather, 0.45),
+	pum_bg = "#14110f",
+	pum_sel = "#0c3632",
 }
 local float_bg = transparent and "NONE" or ui.pum_bg
 
@@ -252,22 +252,22 @@ hl("@constructor", { fg = c.orange })
 
 -- Keywords
 for _, name in ipairs({
-  "@keyword",
-  "@keyword.function",
-  "@keyword.operator",
-  "@keyword.import",
-  "@keyword.return",
-  "@keyword.conditional",
-  "@keyword.repeat",
-  "@keyword.exception",
-  "@keyword.directive",
-  "@keyword.directive.define",
-  "@keyword.modifier",
-  "@keyword.type",
-  "@keyword.coroutine",
-  "@keyword.storage",
+	"@keyword",
+	"@keyword.function",
+	"@keyword.operator",
+	"@keyword.import",
+	"@keyword.return",
+	"@keyword.conditional",
+	"@keyword.repeat",
+	"@keyword.exception",
+	"@keyword.directive",
+	"@keyword.directive.define",
+	"@keyword.modifier",
+	"@keyword.type",
+	"@keyword.coroutine",
+	"@keyword.storage",
 }) do
-  hl(name, { fg = c.red })
+	hl(name, { fg = c.red })
 end
 
 -- Operators and punctuation
@@ -316,8 +316,8 @@ hl("@diff.delta", { fg = c.gold })
 -- get the blush color, so Option<Order> shows std types apart from your own.
 ---------------------------------------------------------------------------
 for _, name in ipairs({ "class", "struct", "enum", "interface", "type", "typeParameter", "union" }) do
-  hl("@lsp.type." .. name, { fg = c.orange })
-  hl("@lsp.typemod." .. name .. ".defaultLibrary", { fg = c.blush })
+	hl("@lsp.type." .. name, { fg = c.orange })
+	hl("@lsp.typemod." .. name .. ".defaultLibrary", { fg = c.blush })
 end
 hl("@lsp.type.builtinType", { fg = c.blush })
 hl("@lsp.type.lifetime", { fg = c.blush })
@@ -397,9 +397,23 @@ hl("NeoTreeGitDeleted", { fg = c.red })
 -- Terminal colors (:terminal inside Neovim)
 ---------------------------------------------------------------------------
 local term = {
-  c.dark, c.red, c.pine, c.gold, c.steel, c.rose, "#6f9f93", c.fg,
-  c.comment, "#f0614f", "#6fc4a8", "#e6c98f", "#8fbcc5", "#ee9a9c", "#86b3a7", "#e8e4d8",
+	c.dark,
+	c.red,
+	c.pine,
+	c.gold,
+	c.steel,
+	c.rose,
+	"#6f9f93",
+	c.fg,
+	c.comment,
+	"#f0614f",
+	"#6fc4a8",
+	"#e6c98f",
+	"#8fbcc5",
+	"#ee9a9c",
+	"#86b3a7",
+	"#e8e4d8",
 }
 for i, color in ipairs(term) do
-  vim.g["terminal_color_" .. (i - 1)] = color
+	vim.g["terminal_color_" .. (i - 1)] = color
 end
