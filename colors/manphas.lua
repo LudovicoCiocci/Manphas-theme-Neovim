@@ -141,6 +141,7 @@ hl("SpellBad", { undercurl = true, sp = c.red })
 hl("SpellCap", { undercurl = true, sp = c.gold })
 hl("SpellLocal", { undercurl = true, sp = c.steel })
 hl("SpellRare", { undercurl = true, sp = c.rose })
+hl("SnacksPickerListCursorLine", { bg = ui.pum_sel })
 
 -- Diff
 hl("DiffAdd", { bg = mix(c.pine, 0.18) })
